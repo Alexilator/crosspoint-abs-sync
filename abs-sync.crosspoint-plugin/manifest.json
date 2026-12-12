@@ -1,0 +1,21 @@
+{
+  "name": "abs-sync",
+  "title": "Audiobookshelf Sync",
+  "description": "Download all CrossPoint-compatible ebooks from your Audiobookshelf server.",
+  "author": "xerootg",
+  "version": "1.0.0",
+  "mount": "settings",
+  "compatibility": {
+    "firmware_family": [
+      "crosspoint"
+    ],
+    "plugin_api_min": 1
+  },
+  "files": [
+    "manifest.json",
+    "device.json",
+    "plugin.js",
+    "README.md",
+    "DETAILS.md"
+  ]
+}

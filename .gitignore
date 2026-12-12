@@ -1,0 +1,7 @@
+node_modules/
+.DS_Store
+*.log
+abs-sync.crosspoint-plugin/config.json
+abs-sync.crosspoint-plugin/token.json
+abs-sync.crosspoint-plugin/sync-state.json
+abs-sync.crosspoint-plugin/.tmp-*.json

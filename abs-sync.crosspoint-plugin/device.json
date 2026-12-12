@@ -1,0 +1,67 @@
+{
+  "title": "Audiobookshelf Sync",
+  "description": "Browse Audiobookshelf ebooks on-device, or bulk-sync all compatible ebooks from the Plugins web page.",
+  "author": "xerootg",
+  "version": "1.0.0",
+  "token": {
+    "file": "token.json",
+    "path": "token"
+  },
+  "config": {
+    "file": "config.json"
+  },
+  "auth": {
+    "type": "password",
+    "request": {
+      "url": "{cfg.server}/login",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": "{\"username\":\"{cfg.username}\",\"password\":\"{cfg.password}\"}"
+    },
+    "token_path": "user.token"
+  },
+  "browse": {
+    "format": "json",
+    "url": "{cfg.server}/api/libraries/{list_id}/items?filter=ebooks.ZWJvb2s=&minified=1&limit=0",
+    "headers": {
+      "Authorization": "Bearer {token}"
+    },
+    "items": "results",
+    "fields": {
+      "title": "media.metadata.title",
+      "author": "media.metadata.authorName",
+      "id": "id"
+    },
+    "page_size": 10,
+    "lists": [
+      {
+        "title": "Default Library",
+        "url": "{cfg.server}/api/libraries/{cfg.default_library_id}/items?filter=ebooks.ZWJvb2s=&minified=1&limit=0"
+      }
+    ],
+    "lists_url": "{cfg.server}/api/libraries",
+    "lists_headers": {
+      "Authorization": "Bearer {token}"
+    },
+    "lists_items": "libraries",
+    "lists_fields": {
+      "title": "name",
+      "id": "id"
+    }
+  },
+  "download": {
+    "url": "{cfg.server}/api/items/{id}/ebook",
+    "method": "GET",
+    "headers": {
+      "Authorization": "Bearer {token}"
+    },
+    "dest_dir": "/Audiobookshelf",
+    "filename": "{title}.epub",
+    "sidecar": {
+      "path": "{dest}.meta.json",
+      "body": "{\"abs_item_id\":\"{id}\",\"source\":\"audiobookshelf\"}"
+    }
+  }
+}
